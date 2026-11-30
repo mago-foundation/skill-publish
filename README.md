@@ -7,8 +7,8 @@ Part of [Mago SKI](https://github.com/mago-foundation/mago-ski), the Skill Key I
 ```yaml
 # .github/workflows/publish-skills.yml
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]   # or, to sign only releases: release: {types: [published]}
 permissions:
   contents: read
   id-token: write       # lets actions/attest request a short-lived signing certificate
