@@ -1,0 +1,38 @@
+name: Mago SKI Skill publish
+
+description: >-
+  Keyless published-by attestations for Agent Skills. Signs "this repository published these exact Skill bytes"
+  with the repository's own GitHub identity (actions/attest, public Sigstore log). Every Skill must pass the
+  Skill check first. It states who published what; it does not say a Skill is safe.
+
+branding:
+  icon: award
+  color: blue
+
+inputs:
+  path:
+    description: Folder to search for Skills (folders with a SKILL.md), relative to the repository root.
+    required: false
+    default: .
+  require-manifest:
+    description: Refuse to sign when a Skill has no readable OWASP USF declaration.
+    required: false
+    default: 'false'
+
+outputs:
+  bundle-path:
+    description: Path of the Sigstore bundle that holds the signed statement.
+    value: ${{ steps.publish.outputs.bundle-path }}
+  attestation-url:
+    description: URL of the attestation on GitHub.
+    value: ${{ steps.publish.outputs.attestation-url }}
+
+runs:
+  using: composite
+  steps:
+    # The signing itself lives in mago-ski. `uses:` takes no expressions, so each release of this repository pins one mago-ski commit.
+    - id: publish
+      uses: mago-foundation/mago-ski/publish@12a3eed8b19b67fff4374d8c8eff552b10c85fe4 # dev, pre-0.5.0; set to the v0.5.0 commit at release
+      with:
+        path: ${{ inputs.path }}
+        require-manifest: ${{ inputs.require-manifest }}
