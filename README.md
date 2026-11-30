@@ -27,6 +27,8 @@ It runs the [Skill check](https://github.com/mago-foundation/skill-check) on eve
 
 It states who published which bytes. It does not say a Skill is safe.
 
+After signing, the job summary offers a README badge that states the claim, `Mago SKI | published-by owner/repo`, and links to your repository's attestations.
+
 Run it on release or on pushes to a protected branch. It refuses `pull_request`, `pull_request_target` and `workflow_run` events.
 
 ## Inputs and outputs
