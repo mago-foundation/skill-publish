@@ -32,7 +32,7 @@ runs:
   steps:
     # The signing itself lives in mago-ski. `uses:` takes no expressions, so each release of this repository pins one mago-ski commit.
     - id: publish
-      uses: mago-foundation/mago-ski/publish@12a3eed8b19b67fff4374d8c8eff552b10c85fe4 # dev, pre-0.5.0; set to the v0.5.0 commit at release
+      uses: mago-foundation/mago-ski/publish@4d84fb66d82b879377f514a5d46738e51a27cced # v0.5.0
       with:
         path: ${{ inputs.path }}
         require-manifest: ${{ inputs.require-manifest }}
