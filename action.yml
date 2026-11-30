@@ -1,9 +1,9 @@
-name: Mago SKI Skill publish
+name: Mago SKI Skill Publish
 
 description: >-
   Keyless published-by attestations for Agent Skills. Signs "this repository published these exact Skill bytes"
   with the repository's own GitHub identity (actions/attest, public Sigstore log). Every Skill must pass the
-  Skill check first. It states who published what; it does not say a Skill is safe.
+  Skill Check first. It states who published what; it does not say a Skill is safe.
 
 branding:
   icon: award

@@ -1,4 +1,4 @@
-# Skill publish
+# Skill Publish
 
 **Prove which exact Skill bytes your repository published. Keyless: your repository's own GitHub identity signs.**
 
@@ -23,7 +23,7 @@ jobs:
       - uses: mago-foundation/skill-publish@v0.5.0
 ```
 
-It runs the [Skill check](https://github.com/mago-foundation/skill-check) on every Skill; if any fails, nothing is signed. Then it signs one published-by statement covering every Skill's exact bytes, its declaration and what its files contain, with GitHub's `actions/attest`. On public repositories the statement goes into the public Sigstore transparency log, which nobody, including the Mago Foundation, can edit. There is no key to create or keep.
+It runs the [Skill Check](https://github.com/mago-foundation/skill-check) on every Skill; if any fails, nothing is signed. Then it signs one published-by statement covering every Skill's exact bytes, its declaration and what its files contain, with GitHub's `actions/attest`. On public repositories the statement goes into the public Sigstore transparency log, which nobody, including the Mago Foundation, can edit. There is no key to create or keep.
 
 It states who published which bytes. It does not say a Skill is safe.
 
